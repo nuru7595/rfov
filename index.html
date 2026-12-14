@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Right Form of Verbs — দ্রুত প্রস্তুতি</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f0e6;--paper:#fffdf8;--ink:#1d2330;--mute:#6b7280;--line:#e6dfd0;--ac:#0f766e;--good:#15803d;--bad:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--paper:#1a1f29;--ink:#e8eaf0;--mute:#9aa3b2;--line:#2a3140;--ac:#2dd4bf;--good:#4ade80;--bad:#f87171}}
+*{box-sizing:border-box}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+h1,h2,.en{font-family:'Fraunces',Georgia,serif}
+h1{font-size:19px;margin:0 0 6px}
+h1 small{float:right;font:12px 'Hind Siliguri',sans-serif;color:var(--mute)}
+nav{display:flex;gap:6px}
+button,input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+button{cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}
+.card{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:12px;padding:12px;margin:12px 0}
+.card.k{border-left-color:var(--good);opacity:.65}
+h2{font-size:17px;margin:0;color:var(--ac)}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.f{font-weight:600;margin:6px 0}
+.m{color:var(--mute);font-size:14px}
+.ex{border-top:1px dashed var(--line);padding:7px 0;cursor:pointer}
+.ex b{color:var(--ac);text-decoration:underline}
+.quick{display:flex;gap:10px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 11px;margin:7px 0}
+.quick i{font-style:normal;color:var(--mute);min-width:22px}
+.quick b{display:block;color:var(--ac)}
+input{width:100%;margin:8px 0;font-size:17px}
+#go button{margin:0 6px 6px 0}
+.ok{color:var(--good)}.no{color:var(--bad)}
+footer{height:40px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<h1>Right Form of Verbs<small id="pg"></small></h1>
+<nav><button data-v="quick" class="on">১ নজরে</button><button data-v="rules">Rules</button><button data-v="test">Practice</button></nav>
+</div></div>
+<main class="wrap" id="v"></main><footer></footer>
+<script>
+/* [clue, form, বাংলা, examples "sentence with _|verb|answer", note] */
+const R=[
+['just, just now, already, yet, ever, lately, recently, of late, immediately','have/has + V3','Present perfect. কর্তা নিজে কাজ না করলে (passive): have/has + been + V3।',['We _ the work. (just)|do|have just done','He _ to Khulna. (already)|go|has already gone','The work _. (already)|finish|has already been finished','The letter _. (recently)|send|has recently been sent']],
+['yesterday, ago, long ago, last night / week / month / year','V2 (past)','অতীত সময়ের উল্লেখ থাকলে past tense।',['Father _ home yesterday.|come|came','Last year I _ the S.S.C Examination.|pass|passed']],
+['now, at present, at this moment, at this time','am/is/are + V-ing','Present continuous. Passive হলে: be verb + being + V3।',['He _ a letter now.|write|is writing','We _ the film at this moment.|enjoy|are enjoying','The letter _ now.|write|is being written','The path _ now.|repair|is being repaired']],
+['আগে have / has / had আছে','have/has/had + V3','কর্তা নিজে করলে V3; নিজে না করলে been + V3।',['She has _ Ludu.|play|played','The students have _ the class.|attend|attended','The teacher has _.|promote|been promoted','The mobile call charge has _.|reduce|been reduced']],
+['always, regularly, sometimes, often, generally, daily, everyday, usually, occasionally, normally','present indefinite','অভ্যাস বোঝালে present indefinite।',['The teacher _ the class daily.|take|takes','The passengers generally _ here.|wait|wait']],
+['universal truth / চিরন্তন সত্য','present indefinite','চিরন্তন সত্যে সবসময় present indefinite।',['The earth _ round the sun.|move|moves','Honey _ sweet.|taste|tastes']],
+['main clause past, কিন্তু পরে চিরন্তন সত্য / habitual fact','present indefinite','Main clause past হলেও subordinate clause present থাকবে।',['The teacher said that honesty _ the best policy.|be|is','Mother said that ill news _ fast.|run|runs']],
+['subject singular / plural (present)','plural → V1; singular → V + s/es','Plural subject-এ মূল form, singular-এ s/es।',['The students _ the park.|visit|visit','The drivers _ the cars.|drive|drive','Rafiq _ attentively.|read|reads','My uncle _ in Dhaka.|live|lives']],
+['am, is, are, was, were + কর্তা নিজে করে','V-ing','Be verb-এর পরে, কর্তা নিজে করলে ing।',['The Principal is _ us.|advise|advising','The travellers are _ the road.|pass|passing']],
+['am, is, are, was, were + কর্তা নিজে করে না','V3 (passive)','Be verb-এর পরে, অন্য কেউ করলে past participle।',['The work was _.|do|done','The door is _ by Rana.|open|opened']],
+['preposition: on, for, at, in, by, without, from, of','V-ing','Preposition-এর পরে ing।',['I am in the habit of _ tea.|take|taking','On _ there, we found the pot empty.|go|going']],
+['to (ব্যতিক্রম: with a view to, look forward to, used to, addicted to, accustomed to)','to + V1; ব্যতিক্রমে to + V-ing','“used to”-র আগে be verb থাকলে V-ing, না থাকলে V1।',['We went to _ the place.|visit|visit','They look forward to _ a letter.|get|getting','He is used to _ lies.|tell|telling','He is used to _ early.|get|getting','He used to _ in the morning.|walk|walk']],
+['make, dare, let, need, bid, see, watch, notice, hear','active: V1 (to ছাড়া); passive: to + V1','Let-এর পরে কখনো to বসে না।',['I saw him _ it.|to do|do','I let the other boys _ these.|to use|use','He was heard _.|to read|to read','The wind was made _.|to blow|to blow']],
+['had better, had rather, would better, would rather','V1 (to বাদ)','এদের পরে to ছাড়া মূল verb।',['I had better _ there.|to go|go','You would rather _ the place.|to leave|leave']],
+['than, better, except, but (আগে do verb থাকলে)','V1 (to উহ্য)','এদের পরে to বসে না।',['He is better able to walk than _.|to run|run','He did everything except _ my example.|to follow|follow']],
+['it is time, it is high time, fancy','V2 (past)','Bracket-এর verb past হবে।',['It is high time I _ the work.|to do|did','I fancy I _ white.|to turn|turned']],
+['as if, as though','প্রথম অংশ present → পরে past; প্রথম অংশ past → পরে past perfect','“to be” থাকলে were।',['He behaves as if he _ mad.|to become|became','They work as though they _ everything.|to know|knew','The man advanced as if he _ me.|to kill|had killed','He talks as if he _ a poet.|to be|were']],
+['wish / wishes','be → were; do verb → V2','অপূর্ণ ইচ্ছায় person/number যাই হোক were।',['I wish I _ a child.|to be|were','My father wishes he _ an advisor of the care taker government.|to be|were','I wish I _ a song.|to sing|sang','I wish I _ Rawshon.|to love|loved']],
+['modal: can, could, shall, will, should, would, may, might, must','নিজে করলে V1; না করলে be + V3','Modal-এর পরে মূল form; passive হলে be + past participle।',['We should _ the earth.|to save|save','He must _ it.|to finish|finish']]
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let known=new Set();try{known=new Set(JSON.parse(localStorage.getItem('rfv_known')||'[]'))}catch(e){}
+const E=R.flatMap((r,i)=>r[3].map(x=>{const[s,verb,a]=x.split('|');return{i,s,verb,a}}));
+const q=e=>e.s.replace('_','('+e.verb+')'),f=e=>e.s.replace('_','<b>'+e.a+'</b>');
+const count=()=>$('#pg').textContent=known.size+'/'+R.length+' rule শেষ';
+const views={
+quick(){$('#v').innerHTML='<p class="m">Clue দেখলেই form বলো। বিস্তারিত দেখতে tap করো।</p>'+R.map((r,i)=>`<a class="quick" href="#" data-r="${i}"><i>${i+1}</i><div>${r[0]}<b>→ ${r[1]}</b></div></a>`).join('')},
+rules(){$('#v').innerHTML='<p class="m">বাক্যে tap করলে উত্তর দেখাবে।</p>'+R.map((r,i)=>`<div class="card ${known.has(i)?'k':''}" id="r${i}"><div class="head"><h2>Rule ${i+1}</h2><button data-k="${i}">${known.has(i)?'✓ শেষ':'পেরেছি'}</button></div><div>${r[0]}</div><div class="f">→ ${r[1]}</div><div class="m">${r[2]}</div>${E.filter(e=>e.i===i).map(e=>`<div class="ex en" data-e="${E.indexOf(e)}">${q(e)}</div>`).join('')}</div>`).join('')},
+test(){$('#v').innerHTML=`<div class="card" id="go"><p>Bracket-এর verb-এর সঠিক form লিখবে।</p><button data-n="10">১০টি প্রশ্ন</button><button data-n="${E.length}">সব ${E.length}টি</button></div>`}
+};
+let T;
+function show(v){$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));views[v]();scrollTo(0,0)}
+function ask(){
+  if(T.i===T.list.length){
+    $('#v').innerHTML=`<div class="card"><h2>${T.score} / ${T.list.length}</h2>${T.miss.map(e=>`<div class="ex en">${f(e)} <span class="m">Rule ${e.i+1}</span></div>`).join('')}<p>${T.miss.length?'<button id="redo">ভুলগুলো আবার</button>':'সব ঠিক!'}</p></div>`;
+    if(T.miss.length)$('#redo').onclick=()=>start(T.miss);return;
+  }
+  const e=T.list[T.i];
+  $('#v').innerHTML=`<div class="card"><div class="m">${T.i+1}/${T.list.length}</div><p class="en">${q(e)}</p><input id="in" autocomplete="off" autocapitalize="off" placeholder="শুধু verb অংশটি লেখো"><button id="chk" class="on">মেলাও</button><div id="fb"></div></div>`;
+  let done=false;
+  const check=()=>{
+    if(done){T.i++;ask();return}
+    done=true;
+    const n=s=>s.toLowerCase().trim().replace(/\s+/g,' '),ok=n($('#in').value)===n(e.a);
+    if(ok)T.score++;else T.miss.push(e);
+    $('#fb').innerHTML=`<p class="${ok?'ok':'no'}">${ok?'✅ ঠিক':'❌ ভুল'}</p><p class="en">${f(e)}</p><p class="m">Rule ${e.i+1}: ${R[e.i][1]}</p>`;
+    $('#chk').textContent='পরেরটা';
+  };
+  $('#chk').onclick=check;$('#in').onkeydown=k=>{if(k.key==='Enter')check()};$('#in').focus();
+}
+function start(list){T={list:[...list].sort(()=>Math.random()-.5),i:0,score:0,miss:[]};ask()}
+$('nav').onclick=e=>{if(e.target.dataset.v)show(e.target.dataset.v)};
+$('#v').onclick=e=>{
+  const t=e.target,a=t.closest('.quick'),x=t.closest('[data-e]');
+  if(a){e.preventDefault();show('rules');$('#r'+a.dataset.r).scrollIntoView()}
+  else if(t.dataset.k){const i=+t.dataset.k;known.has(i)?known.delete(i):known.add(i);try{localStorage.setItem('rfv_known',JSON.stringify([...known]))}catch(_){}
+    t.textContent=known.has(i)?'✓ শেষ':'পেরেছি';$('#r'+i).classList.toggle('k',known.has(i));count()}
+  else if(x){const ex=E[x.dataset.e];x.innerHTML=x.querySelector('b')?q(ex):f(ex)}
+  else if(t.dataset.n)start([...E].sort(()=>Math.random()-.5).slice(0,+t.dataset.n));
+};
+count();show('quick');
+</script>
+</body>
+</html>
